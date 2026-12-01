@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaurav Agrawal — Technical Program & Delivery Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #070c17;
+  --bg2:    #0b1120;
+  --card:   #0f1627;
+  --cardh:  #131d32;
+  --border: rgba(255,255,255,0.07);
+  --blue:   #4f7fff;
+  --bluedim:rgba(79,127,255,0.12);
+  --gold:   #e8c87a;
+  --green:  #22c55e;
+  --text:   #dde6f7;
+  --sub:    #8997b8;
+  --dim:    #4a5568;
+  --white:  #ffffff;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',sans-serif; line-height:1.6; overflow-x:hidden; }
+
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--blue); border-radius:2px; }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; width:100%; z-index:200;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 64px;
+  background:rgba(7,12,23,0.85); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:padding .3s;
+}
+.nav-logo { font-weight:800; font-size:.95rem; letter-spacing:.18em; text-transform:uppercase; color:var(--white); }
+.nav-logo span { color:var(--blue); }
+.nav-links { display:flex; gap:36px; }
+.nav-links a { color:var(--sub); text-decoration:none; font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; font-weight:600; transition:color .2s; }
+.nav-links a:hover { color:var(--white); }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh; display:grid; grid-template-columns:1.1fr .9fr;
+  align-items:center; padding:128px 64px 80px; gap:80px;
+  position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; top:0; right:0; width:45%;
+  height:100%; background:linear-gradient(135deg,transparent 0%,rgba(79,127,255,0.04) 100%);
+  pointer-events:none;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--bluedim); border:1px solid rgba(79,127,255,0.25);
+  border-radius:4px; padding:5px 14px; margin-bottom:24px;
+}
+.hero-eyebrow-dot { width:6px; height:6px; background:var(--blue); border-radius:50%; }
+.hero-eyebrow span { font-size:.73rem; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); font-weight:700; }
+
+h1.name {
+  font-size:clamp(2.6rem,4.5vw,3.8rem); font-weight:800; line-height:1.05;
+  color:var(--white); letter-spacing:-.02em; margin-bottom:8px;
+}
+h1.name .last { color:var(--blue); }
+.hero-title { font-size:1.1rem; font-weight:400; color:var(--sub); margin-bottom:28px; max-width:520px; }
+.hero-title strong { color:var(--text); font-weight:600; }
+.hero-desc {
+  font-size:.97rem; color:var(--sub); max-width:520px; line-height:1.8;
+  margin-bottom:40px; border-left:2px solid var(--blue); padding-left:18px;
+}
+.hero-certs {
+  display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px;
+}
+.cert-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(232,200,122,0.08); border:1px solid rgba(232,200,122,0.2);
+  border-radius:4px; padding:4px 12px; font-size:.7rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--gold);
+  font-family:'JetBrains Mono',monospace;
+}
+.cert-badge svg { width:12px; height:12px; fill:var(--gold); }
+
+.hero-kpis { display:flex; gap:32px; margin-bottom:44px; flex-wrap:wrap; }
+.kpi { display:flex; flex-direction:column; }
+.kpi-val { font-size:1.7rem; font-weight:800; color:var(--white); line-height:1; font-variant-numeric:tabular-nums; }
+.kpi-val em { color:var(--blue); font-style:normal; }
+.kpi-lab { font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--dim); margin-top:4px; }
+.kpi-sep { width:1px; background:var(--border); }
+
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+.btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 26px; border-radius:6px; font-size:.88rem;
+  font-weight:600; text-decoration:none; letter-spacing:.03em;
+  transition:all .22s; border:1px solid transparent; cursor:pointer;
+  font-family:inherit;
+}
+.btn-solid { background:var(--blue); color:#fff; }
+.btn-solid:hover { background:#3a6be0; transform:translateY(-2px); box-shadow:0 8px 32px rgba(79,127,255,.3); }
+.btn-outline { background:transparent; color:var(--text); border-color:var(--border); }
+.btn-outline:hover { border-color:var(--blue); color:var(--blue); }
+
+/* PHOTO */
+.hero-photo { position:relative; display:flex; justify-content:center; }
+.photo-wrap {
+  width:340px; height:430px; border-radius:16px; overflow:hidden;
+  border:1px solid rgba(79,127,255,0.2);
+  box-shadow:0 0 0 1px var(--border), 0 24px 80px rgba(0,0,0,.5);
+  position:relative;
+}
+.photo-wrap img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
+.photo-tag {
+  position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+  background:rgba(7,12,23,0.9); border:1px solid rgba(79,127,255,0.3);
+  border-radius:100px; padding:8px 20px; white-space:nowrap;
+  backdrop-filter:blur(8px); display:flex; align-items:center; gap:8px;
+  font-size:.78rem; font-weight:600; color:var(--text); letter-spacing:.04em;
+}
+.tag-dot { width:7px; height:7px; background:var(--green); border-radius:50%; flex-shrink:0; }
+
+/* ── SECTIONS ── */
+.section { padding:96px 64px; }
+.section.alt { background:var(--bg2); }
+
+.sec-label { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.sec-label-bar { width:32px; height:2px; background:var(--blue); flex-shrink:0; }
+.sec-label span { font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--blue); font-weight:700; }
+
+h2.sec-title {
+  font-size:clamp(1.7rem,2.8vw,2.3rem); font-weight:800; color:var(--white);
+  letter-spacing:-.02em; margin-bottom:12px; line-height:1.2;
+}
+.sec-sub { font-size:.97rem; color:var(--sub); max-width:600px; line-height:1.75; margin-bottom:60px; }
+
+/* ── EXPERIENCE ── */
+.exp-stack { display:flex; flex-direction:column; gap:28px; }
+.exp-card {
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:36px 40px; position:relative; overflow:hidden;
+  transition:border-color .25s, transform .25s;
+}
+.exp-card:hover { border-color:rgba(79,127,255,.25); transform:translateY(-2px); }
+.exp-card::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,var(--blue),transparent 60%);
+  opacity:0; transition:opacity .25s;
+}
+.exp-card:hover::after { opacity:1; }
+
+.exp-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; flex-wrap:wrap; gap:12px; }
+.exp-co { display:flex; align-items:center; gap:14px; }
+.exp-logo {
+  width:44px; height:44px; border-radius:10px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:.78rem; letter-spacing:.05em; color:#fff;
+  font-family:'JetBrains Mono',monospace;
+}
+.logo-sl { background:linear-gradient(135deg,#1a3a7c,#2d5fd4); }
+.logo-nx { background:linear-gradient(135deg,#5b21b6,#7c3aed); }
+.logo-sy { background:linear-gradient(135deg,#064e3b,#059669); }
+.logo-jio { background:linear-gradient(135deg,#0e3b8e,#1565c0); }
+.logo-prior { background:linear-gradient(135deg,#7f1d1d,#dc2626); }
+
+.exp-co-info h3 { font-size:1.1rem; font-weight:800; color:var(--white); }
+.exp-role { font-size:.88rem; color:var(--sub); margin:14px 0 20px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+
+.exp-right { text-align:right; flex-shrink:0; }
+.exp-period { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--dim); margin-bottom:6px; }
+.exp-chip {
+  display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; padding:3px 10px; border-radius:4px;
+}
+.chip-now { background:rgba(34,197,94,.1); border:1px solid rgba(34,197,94,.25); color:#22c55e; }
+.chip-prev { background:var(--bluedim); border:1px solid rgba(79,127,255,.2); color:var(--blue); }
+
+.exp-points { display:flex; flex-direction:column; gap:13px; margin-bottom:24px; }
+.exp-pt { display:flex; gap:14px; }
+.pt-dot { width:5px; height:5px; background:var(--blue); border-radius:50%; flex-shrink:0; margin-top:8px; }
+.exp-pt p { font-size:.9rem; color:rgba(221,230,247,.8); line-height:1.7; }
+.exp-pt p strong { color:var(--gold); font-weight:600; }
+.exp-pt p em { color:var(--blue); font-style:normal; }
+
+.exp-tags { display:flex; flex-wrap:wrap; gap:7px; }
+.tag {
+  font-family:'JetBrains Mono',monospace; font-size:.68rem; font-weight:400;
+  padding:4px 11px; border-radius:4px; border:1px solid var(--border);
+  color:var(--dim); letter-spacing:.04em; transition:all .2s;
+}
+.tag:hover { border-color:rgba(79,127,255,.3); color:var(--sub); }
+
+/* ── TECH ── */
+.tech-categories { display:flex; flex-direction:column; gap:40px; }
+.tech-cat h4 {
+  font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--blue); font-weight:700; margin-bottom:16px;
+  padding-bottom:8px; border-bottom:1px solid var(--border);
+}
+.tech-row { display:flex; flex-wrap:wrap; gap:10px; }
+.tech-pill {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:6px; padding:8px 16px; font-size:.83rem;
+  color:var(--sub); font-weight:500; transition:all .2s;
+}
+.tech-pill:hover { border-color:rgba(79,127,255,.3); color:var(--text); background:var(--cardh); }
+
+/* ── EDUCATION ── */
+.edu-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.edu-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:28px 32px; transition:all .25s;
+}
+.edu-card:hover { border-color:rgba(79,127,255,.2); }
+.edu-card .edu-type {
+  font-size:.68rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--blue); font-weight:700; margin-bottom:12px;
+  font-family:'JetBrains Mono',monospace;
+}
+.edu-card h3 { font-size:1rem; font-weight:700; color:var(--white); margin-bottom:6px; }
+.edu-card p { font-size:.86rem; color:var(--sub); }
+.edu-card .edu-year { font-family:'JetBrains Mono',monospace; font-size:.74rem; color:var(--dim); margin-top:10px; }
+
+/* ── CONTACT ── */
+.contact-block {
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  max-width:900px;
+}
+.contact-info h2 { font-size:2rem; font-weight:800; color:var(--white); margin-bottom:16px; }
+.contact-info p { font-size:.97rem; color:var(--sub); line-height:1.8; }
+.contact-actions { display:flex; flex-direction:column; gap:14px; }
+.contact-link {
+  display:flex; align-items:center; gap:14px;
+  background:var(--card); border:1px solid var(--border);
+  border-radius:10px; padding:16px 22px; text-decoration:none;
+  color:var(--text); transition:all .25s;
+}
+.contact-link:hover { border-color:rgba(79,127,255,.3); background:var(--cardh); transform:translateX(4px); }
+.contact-link-icon { font-size:1rem; width:36px; height:36px; background:var(--bluedim); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.contact-link-text strong { display:block; font-size:.88rem; font-weight:600; color:var(--white); }
+.contact-link-text span { font-size:.8rem; color:var(--sub); }
+
+/* ── FOOTER ── */
+footer {
+  border-top:1px solid var(--border); padding:24px 64px;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:12px;
+}
+footer p { font-size:.78rem; color:var(--dim); }
+.footer-mono { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--dim); opacity:.5; }
+
+/* ── FADE IN ── */
+.fi { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+.fi.in { opacity:1; transform:none; }
+.fi.d1 { transition-delay:.1s; }
+.fi.d2 { transition-delay:.18s; }
+.fi.d3 { transition-delay:.26s; }
+.fi.d4 { transition-delay:.34s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width:860px) {
+  nav { padding:16px 24px; }
+  .nav-links { display:none; }
+  .hero { grid-template-columns:1fr; padding:100px 24px 60px; gap:48px; }
+  .hero-photo { order:-1; }
+  .photo-wrap { width:260px; height:320px; }
+  .hero-kpis { gap:24px; }
+  .section { padding:64px 24px; }
+  .edu-grid { grid-template-columns:1fr; }
+  .contact-block { grid-template-columns:1fr; gap:40px; }
+  .exp-card { padding:24px; }
+  footer { padding:20px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">GA<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#stack">Stack</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero" id="about">
+  <div class="hero-left">
+    <div class="hero-eyebrow fi">
+      <span class="hero-eyebrow-dot"></span>
+      <span>Open to TPM & Delivery Roles</span>
+    </div>
+    <h1 class="name fi d1">GAURAV <br><span class="last">AGRAWAL</span></h1>
+    <p class="hero-title fi d2"><strong>Technical Program & Delivery Manager</strong> · Gurugram, India</p>
+    <p class="hero-desc fi d2">
+      Program leader specializing in OTT and streaming platforms — Smart TVs, Web, Mobile, and STBs. I sit at the intersection of Engineering, Product, Bussiness, QA and SRE to break down complex platform bets into shippable milestones, manage cross-team dependencies, and enforce release quality under real production pressure.
+    </p>
+
+    <div class="hero-certs fi d3">
+      <span class="cert-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        PMP®
+      </span>
+      <span class="cert-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        CSM®
+      </span>
+      <span class="cert-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        ISTQB®
+      </span>
+    </div>
+
+    <div class="hero-kpis fi d3">
+      <div class="kpi">
+        <span class="kpi-val"><em>13</em>+ yrs</span>
+        <span class="kpi-lab">Experience</span>
+      </div>
+      <div class="kpi-sep"></div>
+      <div class="kpi">
+        <span class="kpi-val"><em>10</em>M+</span>
+        <span class="kpi-lab">Concurrency Handled</span>
+      </div>
+      <div class="kpi-sep"></div>
+      <div class="kpi">
+        <span class="kpi-val"><em>1</em>M+</span>
+        <span class="kpi-lab">Smart TV Users</span>
+      </div>
+      <div class="kpi-sep"></div>
+      <div class="kpi">
+        <span class="kpi-val"><em>70</em>%</span>
+        <span class="kpi-lab">Test Coverage Increase</span>
+      </div>
+    </div>
+
+    <div class="hero-actions fi d4">
+      <a href="mailto:gauravagarwalsonu@gmail.com" class="btn btn-solid">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Email Me
+      </a>
+      <a href="https://www.linkedin.com/in/gaurav-agrawal-28240851" target="_blank" rel="noopener" class="btn btn-outline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="tel:+919953101191" class="btn btn-outline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-photo fi d2">
+    <div class="photo-wrap">
+      <img src="photo.jpg" alt="Gaurav Agrawal">
+      <div class="photo-tag">
+        <span class="tag-dot"></span>
+        Available for Opportunities
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── EXPERIENCE ── -->
+<section class="section alt" id="experience">
+  <div class="sec-label fi"><div class="sec-label-bar"></div><span>Experience</span></div>
+  <h2 class="sec-title fi d1">Career Journey</h2>
+  <p class="sec-sub fi d2">From STB firmware validation to leading OTT delivery at scale — a progression rooted in platform engineering and release quality.</p>
+
+  <div class="exp-stack">
+    <!-- SonyLiv -->
+    <div class="exp-card fi">
+      <div class="exp-top">
+        <div class="exp-co">
+          <div class="exp-logo logo-sl">SL</div>
+          <div class="exp-co-info">
+            <h3>SonyLiv</h3>
+          </div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-period">Apr 2024 – Present</div>
+          <span class="exp-chip chip-now">Current</span>
+        </div>
+      </div>
+      <p class="exp-role">Manager – Technical Program Delivery & Quality Engineering · Gurugram</p>
+      <div class="exp-points">
+        <div class="exp-pt"><div class="pt-dot"></div><p>Lead <strong>end-to-end feature delivery</strong> for core OTT initiatives, coordinating across Frontend, Backend, SRE, Product, Data, and QA teams.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Managed delivery of <strong>Multi-Audio support</strong>, <strong>In-House Analytics Migration</strong>, and <strong>React-based Smart TV migration</strong> (Samsung Tizen, LG TV) for <em>1M+ users</em>.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Handled feature delivery for <strong>10M+ concurrency events</strong> involving Graceful Degradation for high live-traffic and Live Automation.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Break down product requirements into sprint workstreams, map cross-team dependencies, track delivery ETAs, and <strong>resolve technical blockers early</strong>.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Managed the <strong>cut-over from third-party vendor analytics</strong> to in-house platform, ensuring minimal data loss and meeting vendor cut-off deadlines.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Own <strong>release readiness, test strategy, and Go/No-Go sign-offs</strong> for OTT app releases across Smart TVs (Samsung Tizen, LG webOS, Vidaa, Skyworth), Web, and Mobile.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Introduced <strong>Agentic AI tools</strong> (Claude, Rovo, Kiro) and <em>Playwright automation</em>, reducing regression testing time and speeding up release readiness.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Maintain clear Confluence delivery runbooks, Jira release boards, risk trackers, and post-launch retro notes.</p></div>
+      </div>
+      <div class="exp-tags">
+        <span class="tag">OTT</span><span class="tag">Smart TV</span><span class="tag">Playwright</span><span class="tag">Agentic AI</span><span class="tag">Release Governance</span><span class="tag">Jira</span><span class="tag">Confluence</span><span class="tag">Microservices</span>
+      </div>
+    </div>
+
+    <!-- NexGen -->
+    <div class="exp-card fi">
+      <div class="exp-top">
+        <div class="exp-co">
+          <div class="exp-logo logo-nx">NX</div>
+          <div class="exp-co-info">
+            <h3>NexGen</h3>
+          </div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-period">Oct 2023 – Mar 2024</div>
+          <span class="exp-chip chip-prev">Previous</span>
+        </div>
+      </div>
+      <p class="exp-role">Lead – Quality Engineering & Delivery Governance · Gurugram</p>
+      <div class="exp-points">
+        <div class="exp-pt"><div class="pt-dot"></div><p>Managed <strong>multi-platform release execution and QA delivery</strong> for white-label sports streaming apps (Golf and Racing applications).</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Worked directly with client product managers, developers, and third-party vendors to <strong>define acceptance criteria, track delivery risks, and meet launch dates</strong>.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Developed <strong>pre-release and post-release testing SOPs</strong> and supported KPI tracking and continuous improvement for release quality.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Ran <strong>release triage meetings</strong> to resolve critical launch-blocking bugs and conducted UAT sign-offs before client rollout.</p></div>
+      </div>
+      <div class="exp-tags">
+        <span class="tag">Sports Streaming</span><span class="tag">White-Label</span><span class="tag">Release Triage</span><span class="tag">UAT</span><span class="tag">KPI Tracking</span>
+      </div>
+    </div>
+
+    <!-- Synamedia -->
+    <div class="exp-card fi">
+      <div class="exp-top">
+        <div class="exp-co">
+          <div class="exp-logo logo-sy">SY</div>
+          <div class="exp-co-info">
+            <h3>Synamedia</h3>
+          </div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-period">Mar 2021 – Oct 2023</div>
+          <span class="exp-chip chip-prev">Previous</span>
+        </div>
+      </div>
+      <p class="exp-role">Lead – Platform QA & OTT Delivery · Gurugram</p>
+      <div class="exp-points">
+        <div class="exp-pt"><div class="pt-dot"></div><p>Led and mentored cross-functional project teams, establishing <strong>clear delivery goals</strong> and a collaborative team environment.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Led technical delivery and validation across <strong>Linux and Android Set-Top Box (STB) platforms</strong> and OTT client applications.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Managed <strong>defect triage, client issue escalations</strong>, and cross-team dependencies between platform engineering and onsite client teams.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Coordinated firmware, middleware, and application layer releases, ensuring <strong>build stability and SLA compliance</strong>.</p></div>
+      </div>
+      <div class="exp-tags">
+        <span class="tag">STB</span><span class="tag">Linux</span><span class="tag">Android</span><span class="tag">Firmware</span><span class="tag">Middleware</span><span class="tag">Client Delivery</span>
+      </div>
+    </div>
+
+    <!-- Reliance Jio -->
+    <div class="exp-card fi">
+      <div class="exp-top">
+        <div class="exp-co">
+          <div class="exp-logo logo-jio">JIO</div>
+          <div class="exp-co-info">
+            <h3>Reliance Jio</h3>
+            <p style="font-size:.78rem;color:var(--dim);margin-top:2px;">via Accedo · Client: SonyLiv / Jio</p>
+          </div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-period">Jul 2018 – Mar 2021</div>
+          <span class="exp-chip chip-prev">Previous</span>
+        </div>
+      </div>
+      <p class="exp-role">Manager – Technical Delivery & Testing · Mumbai & Delhi</p>
+      <div class="exp-points">
+        <div class="exp-pt"><div class="pt-dot"></div><p>Managed delivery and validation of <strong>Android STBs, Hybrid STBs, video dongles</strong>, and mobile OTT apps for SonyLiv and Jio.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Conducted <strong>MVP feature demos</strong> to stakeholders, ran UAT sign-offs, and coordinated customer field trials with hardware/software vendors.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p>Developed automated test scripts that <strong>increased test coverage by ~70%</strong> and <strong>reduced manual testing time by ~60%</strong>.</p></div>
+      </div>
+      <div class="exp-tags">
+        <span class="tag">Android STB</span><span class="tag">Hybrid STB</span><span class="tag">Mobile OTT</span><span class="tag">Test Automation</span><span class="tag">Field Trials</span>
+      </div>
+    </div>
+
+    <!-- Prior Roles -->
+    <div class="exp-card fi">
+      <div class="exp-top">
+        <div class="exp-co">
+          <div class="exp-logo logo-prior">ENG</div>
+          <div class="exp-co-info">
+            <h3>Prior Technical Engineering Roles</h3>
+          </div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-period">Apr 2013 – Dec 2017</div>
+          <span class="exp-chip chip-prev">Foundation</span>
+        </div>
+      </div>
+      <p class="exp-role">Vodafone Shared Services · R Systems International · Videocon d2h</p>
+      <div class="exp-points">
+        <div class="exp-pt"><div class="pt-dot"></div><p><strong>Vodafone</strong> (Sr. Software Engineer – QA): Tested IPTV/OTT middleware, REST APIs, GUI, EPG, and WebTV streaming apps.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p><strong>R Systems</strong> (Software Engineer – QC): Handled IPTV STB testing, backend server logs troubleshooting, and middleware migration validation.</p></div>
+        <div class="exp-pt"><div class="pt-dot"></div><p><strong>Videocon d2h</strong> (Member Technical Staff – R&D): Validated STB firmware, DVB-S/S2 broadcasting, CAS integration, and MPEG video compression.</p></div>
+      </div>
+      <div class="exp-tags">
+        <span class="tag">IPTV</span><span class="tag">REST APIs</span><span class="tag">DVB-S2</span><span class="tag">CAS</span><span class="tag">MPEG</span><span class="tag">STB Firmware</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TECH STACK ── -->
+<section class="section" id="stack">
+  <div class="sec-label fi"><div class="sec-label-bar"></div><span>Technical Stack</span></div>
+  <h2 class="sec-title fi d1">Core Competencies</h2>
+  <p class="sec-sub fi d2">A blend of program delivery, platform architecture, and modern AI-augmented tooling.</p>
+
+  <div class="tech-categories">
+    <div class="tech-cat fi">
+      <h4>Program & Delivery</h4>
+      <div class="tech-row">
+        <span class="tech-pill">Technical Program Management</span>
+        <span class="tech-pill">Cross-Functional Leadership</span>
+        <span class="tech-pill">Critical Path & Dependency Mapping</span>
+        <span class="tech-pill">Risk & Mitigation Planning</span>
+        <span class="tech-pill">Release Governance</span>
+        <span class="tech-pill">Milestone/ETA Tracking</span>
+        <span class="tech-pill">Agile / Scrum</span>
+      </div>
+    </div>
+    <div class="tech-cat fi">
+      <h4>Domain & Architecture</h4>
+      <div class="tech-row">
+        <span class="tech-pill">OTT Streaming Architectures</span>
+        <span class="tech-pill">Mobile, Web & Smart TV Platforms</span>
+        <span class="tech-pill">Samsung Tizen</span>
+        <span class="tech-pill">LG webOS</span>
+        <span class="tech-pill">Vidaa</span>
+        <span class="tech-pill">Skyworth</span>
+        <span class="tech-pill">IPTV / STB Ecosystems</span>
+        <span class="tech-pill">Microservices & REST APIs</span>
+        <span class="tech-pill">High-Concurrency & System Resilience</span>
+      </div>
+    </div>
+    <div class="tech-cat fi">
+      <h4>AI & Modern Tooling</h4>
+      <div class="tech-row">
+        <span class="tech-pill">Agentic AI Workflows</span>
+        <span class="tech-pill">Claude</span>
+        <span class="tech-pill">Rovo</span>
+        <span class="tech-pill">Kiro</span>
+        <span class="tech-pill">AI-Augmented Test Generation</span>
+        <span class="tech-pill">Playwright</span>
+        <span class="tech-pill">Jira</span>
+        <span class="tech-pill">Confluence</span>
+        <span class="tech-pill">Postman</span>
+        <span class="tech-pill">Jenkins</span>
+        <span class="tech-pill">Wireshark</span>
+        <span class="tech-pill">Mixpanel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section class="section alt" id="education">
+  <div class="sec-label fi"><div class="sec-label-bar"></div><span>Education & Certifications</span></div>
+  <h2 class="sec-title fi d1">Credentials</h2>
+  <p class="sec-sub fi d2">Professional certifications and academic foundation in engineering.</p>
+
+  <div class="edu-grid">
+    <div class="edu-card fi">
+      <div class="edu-type">Certification</div>
+      <h3>Project Management Professional (PMP®)</h3>
+      <p>Project Management Institute (PMI)</p>
+    </div>
+    <div class="edu-card fi d1">
+      <div class="edu-type">Certification</div>
+      <h3>Certified ScrumMaster (CSM®)</h3>
+      <p>Scrum Alliance</p>
+    </div>
+    <div class="edu-card fi d2">
+      <div class="edu-type">Certification</div>
+      <h3>ISTQB® Certified Tester</h3>
+      <p>Foundation Level</p>
+    </div>
+    <div class="edu-card fi d3">
+      <div class="edu-type">Degree</div>
+      <h3>Bachelor of Technology (B.Tech)</h3>
+      <p>Electronics & Communication Engineering (Honours)</p>
+      <div class="edu-year">Rajasthan Tech University · 2012</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="section" id="contact">
+  <div class="sec-label fi"><div class="sec-label-bar"></div><span>Get in Touch</span></div>
+  <div class="contact-block">
+    <div class="contact-info fi">
+      <h2>Let's Connect</h2>
+      <p>Open to Technical Program Management, Delivery Management, and Quality Engineering leadership roles across OTT, streaming, and digital platform companies.</p>
+    </div>
+    <div class="contact-actions fi d1">
+      <a href="mailto:gauravagarwalsonu@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉</div>
+        <div class="contact-link-text">
+          <strong>Email</strong>
+          <span>gauravagarwalsonu@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+919953101191" class="contact-link">
+        <div class="contact-link-icon">📞</div>
+        <div class="contact-link-text">
+          <strong>Phone</strong>
+          <span>+91-9953101191</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/gaurav-agrawal-28240851" target="_blank" rel="noopener" class="contact-link">
+        <div class="contact-link-icon">in</div>
+        <div class="contact-link-text">
+          <strong>LinkedIn</strong>
+          <span>linkedin.com/in/gaurav-agrawal</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2025 Gaurav Agrawal · Built with precision</p>
+  <span class="footer-mono">Hosted on GitHub Pages</span>
+</footer>
+
+<script>
+// Fade-in on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+// Nav shrink on scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').style.padding = scrollY > 40 ? '12px 64px' : '18px 64px';
+});
+</script>
+</body>
+</html>
